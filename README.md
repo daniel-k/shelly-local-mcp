@@ -29,23 +29,33 @@ The server is configured via environment variables:
 uv run shelly-local-mcp
 ```
 
-### With the PEX executable
-
-Build a self-contained executable:
+### Directly from GitHub (no clone needed)
 
 ```sh
-uv run tox -e pex
-```
-
-This produces `dist/shelly-local-mcp.pex`. Run it directly:
-
-```sh
-./dist/shelly-local-mcp.pex
+uv run --with git+https://github.com/daniel-k/shelly-local-mcp shelly-local-mcp
 ```
 
 ## Claude Code integration
 
 Add to your MCP config (e.g. `~/.claude/settings.json` or `.claude/settings.json`):
+
+### From GitHub (no local checkout)
+
+```json
+{
+  "mcpServers": {
+    "shelly": {
+      "command": "uv",
+      "args": ["run", "--with", "git+https://github.com/daniel-k/shelly-local-mcp", "shelly-local-mcp"],
+      "env": {
+        "SHELLY_PASSWORDS": "192.168.1.100=mypass,192.168.1.101=otherpass"
+      }
+    }
+  }
+}
+```
+
+### From a local checkout
 
 ```json
 {
@@ -55,21 +65,6 @@ Add to your MCP config (e.g. `~/.claude/settings.json` or `.claude/settings.json
       "args": ["run", "--directory", "/path/to/shelly-local-mcp", "shelly-local-mcp"],
       "env": {
         "SHELLY_PASSWORDS": "192.168.1.100=mypass,192.168.1.101=otherpass"
-      }
-    }
-  }
-}
-```
-
-Or using the PEX:
-
-```json
-{
-  "mcpServers": {
-    "shelly": {
-      "command": "/path/to/dist/shelly-local-mcp.pex",
-      "env": {
-        "SHELLY_PASSWORDS": "192.168.1.100=mypass"
       }
     }
   }

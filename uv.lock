@@ -860,16 +860,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pex"
-version = "2.91.8"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/46/97/5190d704e0957662ca4845ebf7b81e5d57d983919254d2b3807215f9df1a/pex-2.91.8.tar.gz", hash = "sha256:dad54774fbba68239881cbae7e9e86d344672ae8b724b55c1c9883952a9d6834", size = 5274876, upload-time = "2026-03-31T23:41:05.337Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e2/71/7b817ee03ea4f9ad2f50db96cc7483419ae150606964bad3a4004e120b7e/pex-2.91.8-py2.py35.py36.py37.py38.py39.py310.py311-none-any.whl", hash = "sha256:8bb77e346314aa1193661ec07910ec475f8f360fc992bb6c8fcb56ce6294f328", size = 3969287, upload-time = "2026-03-31T23:41:01.338Z" },
-    { url = "https://files.pythonhosted.org/packages/66/96/2c274668aeeb144611a282976d45a988aefe36ac55663dd095bdbc9e91f8/pex-2.91.8-py3.py312-none-any.whl", hash = "sha256:f595a204ca891118eded14cc1cdf29b1ac059afe48d350c00fdfc3000cb3cceb", size = 1768903, upload-time = "2026-03-31T23:41:03.797Z" },
-]
-
-[[package]]
 name = "platformdirs"
 version = "4.9.4"
 source = { registry = "https://pypi.org/simple" }
@@ -1365,7 +1355,6 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "pex" },
     { name = "ruff" },
     { name = "tox" },
     { name = "tox-uv" },
@@ -1380,7 +1369,6 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "pex", specifier = ">=2.24.1" },
     { name = "ruff", specifier = ">=0.11.0" },
     { name = "tox", specifier = ">=4.25.0" },
     { name = "tox-uv", specifier = ">=1.25.0" },

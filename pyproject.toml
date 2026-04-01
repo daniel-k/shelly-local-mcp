@@ -23,7 +23,6 @@ packages = ["src/shelly_local_mcp"]
 
 [dependency-groups]
 dev = [
-    "pex>=2.24.1",
     "ruff>=0.11.0",
     "tox>=4.25.0",
     "tox-uv>=1.25.0",
